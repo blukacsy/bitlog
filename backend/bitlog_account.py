@@ -91,7 +91,7 @@ def _signed_in_response(user, remember, **extra):
     if remember:
         response.set_cookie(
             COOKIE_NAME, token,
-            max_age=COOKIE_LIFETIME,
+            max_age=30 * 24 * 60 * 60,
             httponly=True, secure=True, samesite="Lax", path="/",
         )
     else:
